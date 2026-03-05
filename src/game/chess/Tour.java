@@ -9,7 +9,7 @@ public class Tour extends Piece {
     public boolean firstMove = true; // pour vérif roque, à voir plus tard
 
     public Tour(boolean estNoir) {
-        super(estNoir, "Tour"); // [cite: 62]
+        super(estNoir, "Tour");
     }
 
     @Override
