@@ -1,5 +1,5 @@
 package game;
 
-public class InvalidMoveException {
+public class InvalidMoveException extends Exception {
 
 }
