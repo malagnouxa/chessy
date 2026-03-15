@@ -31,23 +31,29 @@ public abstract class Plateau {
         }
     }
 
+    // déplace une piuce sans vérifier les regles de déplacement
     protected void deplace(Position start, Position end) {
+        if (estDedans(start) == true && estDedans(end) == true) {
+            plateau[end.x][end.y] = plateau[start.x][start.y];  // on copie la piece sur la case d'arrivee
+            plateau[start.x][start.y] = null;                   // puis on supprime cette piece de la case de depart, qui devient vide
+        }
 
     }
 
     public boolean estDedans(Position pos) {
-        if ((pos.x >= 0 && pos.x <= largeur && pos.y >= 0 && pos.y <= hauteur) == true) {
-            return true;
-        }
-        return false;
+        return pos.x >= 0 && pos.x <= largeur && pos.y >= 0 && pos.y <= hauteur;    // return true si vérifié, false sinon
     }
 
     public Piece getPiece(Position pos) throws InvalidMoveException{
-        return null;
+        if (!estDedans(pos)) {
+            throw new InvalidMoveException();
+        } else {
+            return plateau[pos.x][pos.y];
+        }
     }
 
     public void joue(Position start, Position end, boolean turnNoir) throws InvalidMoveException{
-
+        //TODO : logique des échecs ici
     }
 
 }
