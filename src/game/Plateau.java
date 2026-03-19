@@ -41,7 +41,7 @@ public abstract class Plateau {
     }
 
     public boolean estDedans(Position pos) {
-        return pos.x >= 0 && pos.x <= largeur && pos.y >= 0 && pos.y <= hauteur;    // return true si vérifié, false sinon
+        return pos.x > 0 && pos.x < largeur && pos.y > 0 && pos.y < hauteur;    // return true si vérifié, false sinon
     }
 
     public Piece getPiece(Position pos) throws InvalidMoveException{
