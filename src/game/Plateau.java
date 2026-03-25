@@ -1,15 +1,18 @@
 package game;
+import java.util.Stack; // pour la pile d'historique de coup
 
 public abstract class Plateau {
 
     protected Piece[][] plateau;
     protected int hauteur;
     protected int largeur;
+    protected Stack<Coup> histo;
 
     protected Plateau(int hauteur, int largeur){
         this.hauteur = hauteur;
         this.largeur = largeur;
         this.plateau = new Piece[largeur][hauteur];
+        this.histo = new Stack<>();
     }
 
     //getters
@@ -49,6 +52,14 @@ public abstract class Plateau {
             throw new InvalidMoveException();
         } else {
             return plateau[pos.x][pos.y];
+        }
+    }
+
+    public void annulerDernierCoup() {
+        if (!histo.isEmpty()){
+            Coup dernierCoup = histo.pop();
+            plateau[dernierCoup.depart.x][dernierCoup.depart.y] = dernierCoup.pieceDeplacee; // on remet la piece qui a bougé sur sa case de depart
+            plateau[dernierCoup.arrivee.x][dernierCoup.arrivee.y] = dernierCoup.pieceCapturee; // on remet la piece capturée ou null si pas de piece mangée
         }
     }
 
