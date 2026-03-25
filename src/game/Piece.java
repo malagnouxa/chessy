@@ -22,7 +22,7 @@ public abstract class Piece {
 
     @Override
     public String toString() {
-        String res = nom.substring(0, 2);   // on prend les 2 première lettres du nom (ex : tour -> to ; pion -> pi etc)
+        String res = nom.substring(0, 2);// on prend les 2 première lettres du nom (ex : tour -> to ; pion -> pi etc)
         if (estNoir) {
             return res.substring(0, 1).toUpperCase() + res.substring(1).toLowerCase();
         } else {

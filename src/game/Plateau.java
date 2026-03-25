@@ -16,7 +16,6 @@ public abstract class Plateau {
     }
 
     //getters
-
     public int getHeight(){
         return hauteur;
     }
@@ -28,23 +27,29 @@ public abstract class Plateau {
     // méthode abstraite pour le setup
     public abstract void conditionsInitiales();
 
-    protected void ajoute(Piece pi, Position pos) {
-        if (estDedans(pos) == true) {
-            plateau[pos.x][pos.y] = pi;
+    protected void ajoute(Piece pi, Position pos){
+        if (estDedans(pos)) {
+            plateau[pos.x][pos.y]=pi;
+        }
+        else{
+            System.out.println("Position hors plateau");
         }
     }
 
     // déplace une piuce sans vérifier les regles de déplacement
     protected void deplace(Position start, Position end) {
         if (estDedans(start) == true && estDedans(end) == true) {
-            plateau[end.x][end.y] = plateau[start.x][start.y];  // on copie la piece sur la case d'arrivee
-            plateau[start.x][start.y] = null;                   // puis on supprime cette piece de la case de depart, qui devient vide
+            plateau[end.x][end.y] = plateau[start.x][start.y]; // on copie la piece sur la case d'arrivee
+            plateau[start.x][start.y] = null; // puis on supprime cette piece de la case de depart, qui devient vide
         }
 
     }
 
-    public boolean estDedans(Position pos) {
-        return pos.x >= 0 && pos.x <= largeur && pos.y >= 0 && pos.y <= hauteur;    // return true si vérifié, false sinon
+    public boolean estDedans(Position pos){
+        if ((pos.x >= 0 && pos.x <= largeur) && (pos.y >= 0 && pos.y <= hauteur)) {
+            return true;
+        }
+        return false;
     }
 
     public Piece getPiece(Position pos) throws InvalidMoveException{

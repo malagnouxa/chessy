@@ -22,16 +22,16 @@ public class Position {
         this.x = colonneChar - 'A';
 
         String chiffreStr = str.substring(1);
-        this.y = Integer.parseInt(chiffreStr) - 1;  // -1 carla ligne 1 de l'échec correspond ) l'index 0
+        this.y = Integer.parseInt(chiffreStr) - 1; // -1 carla ligne 1 de l'échec correspond ) l'index 0
     }
 
     @Override
     public String toString() {
         // l'inverse de la construction
 
-        char col = (char)('A' + this.x);    // 0 devient 'A', 1 devient 'B' etc
-        int lig = this.y + 1;               // 0 devient 1, 1 devient 2 etc
+        char col = (char)('A' + this.x);// 0 devient 'A', 1 devient 'B' etc
+        int lig = this.y + 1; // 0 devient 1, 1 devient 2 etc
 
-        return "" + col + lig;              // le "" transforme tout ce à quoi on l'additionne en string
+        return "" + col + lig; // le "" transforme tout ce à quoi on l'additionne en string
     }
 }
