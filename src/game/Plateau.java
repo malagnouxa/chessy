@@ -46,7 +46,7 @@ public abstract class Plateau {
     }
 
     public boolean estDedans(Position pos){
-        if ((pos.x >= 0 && pos.x <= largeur) && (pos.y >= 0 && pos.y <= hauteur)) {
+        if ((pos.x >= 0 && pos.x < largeur) && (pos.y >= 0 && pos.y < hauteur)) {
             return true;
         }
         return false;
@@ -69,7 +69,31 @@ public abstract class Plateau {
     }
 
     public void joue(Position start, Position end, boolean turnNoir) throws InvalidMoveException{
-        //TODO : logique des échecs ici
+
+        Piece pieceDepart = getPiece(start); 
+       
+        if (pieceDepart == null) { // vérifie que la case de départ n'est pas vide et que la position est dans le plateau
+          throw new InvalidMoveException("Mouvement impossible, la case de départ est vide");
+        }
+
+        if (pieceDepart.estNoir() != turnNoir) { // vérifie que la pièce que le joeur tente de bouger lui appartient bien (noir si c'est au tour des noirs et blanc si c'est au tour des blancs)
+          throw new InvalidMoveException("Mouvement impossible, cette pièce appartient à l'aderversaire");
+        }
+
+        Piece pieceArrive = getPiece(end);
+
+        if (pieceArrive != null && pieceArrive.estNoir() == turnNoir){ // vérifie que si la case d'arrivé n'est pas vide, la pièce sur la case d'arrivé appartient à l'adversaire
+          throw new InvalidMoveException("Mouvement impossible, la pièce sur la case d'arrivée vous appartient");
+        }
+
+        if (!pieceDepart.isValidMove(start, end, pieceArrive != null, this)) { // vérifie que la pièce respecte ses règles de déplacements
+          throw new InvalidMoveException("Mouvement impossible, la pièce ne peut pas se déplacer de cette manière");
+        }
+
+        deplace(start, end);
+
+        histo.push(new Coup(start, end, pieceDepart, pieceArrive));
+        
     }
 
 }
