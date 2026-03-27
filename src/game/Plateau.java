@@ -27,7 +27,7 @@ public abstract class Plateau {
     // méthode abstraite pour le setup
     public abstract void conditionsInitiales();
 
-    protected void ajoute(Piece pi, Position pos){
+    public void ajoute(Piece pi, Position pos){ // public pour les mettre les pieces où on veut dans les tests
         if (estDedans(pos)) {
             plateau[pos.x][pos.y]=pi;
         }
@@ -54,7 +54,7 @@ public abstract class Plateau {
 
     public Piece getPiece(Position pos) throws InvalidMoveException{
         if (!estDedans(pos)) {
-            throw new InvalidMoveException();
+            throw new InvalidMoveException("Position hos plateau : "+pos);
         } else {
             return plateau[pos.x][pos.y];
         }
