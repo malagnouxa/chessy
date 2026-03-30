@@ -1,6 +1,10 @@
 package game;
 import java.util.Stack; // pour la pile d'historique de coup
 
+import game.chess.Pion;
+import game.chess.Tour;
+import game.chess.Roi;
+
 public abstract class Plateau {
 
     protected Piece[][] plateau;
@@ -90,9 +94,24 @@ public abstract class Plateau {
           throw new InvalidMoveException("Mouvement impossible, la pièce ne peut pas se déplacer de cette manière");
         }
 
-        deplace(start, end);
+        deplace(start, end); // si tout au dessus est valider on déplace la pice
 
-        histo.push(new Coup(start, end, pieceDepart, pieceArrive));
+        if (pieceDepart instanceof Pion) { //  si c'est un pion, on met firstmove à false pour qu'il ne puisse pas se déplacer de 2 cases à nouveau
+          Pion pion = (Pion) pieceDepart;
+          pion.firstMove = false;
+        }
+
+        if (pieceDepart instanceof Roi) { //  pareil pour Roi concernant le roque
+          Roi roi = (Roi) pieceDepart;
+          roi.firstMove = false;
+        }
+
+        if (pieceDepart instanceof Tour) { //  pareil pour Tour
+          Tour tour = (Tour) pieceDepart;
+          tour.firstMove = false;
+        }
+
+        histo.push(new Coup(start, end, pieceDepart, pieceArrive)); // on ajoute ce coup dans l'histo
         
     }
 
