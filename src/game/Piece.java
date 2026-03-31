@@ -2,8 +2,8 @@ package game;
 
 public abstract class Piece {
 
-    final private String nom;
-    final private boolean estNoir;  // ture = noir et false = blanc
+    public final String nom;
+    public final boolean estNoir;  // ture = noir et false = blanc
 
     // Constructeur
     public Piece(boolean estNoir, String nom) {
@@ -15,10 +15,6 @@ public abstract class Piece {
     // sorte de "contrat" où toutes les filles (les différentes pi_ces) doivent implémenter cette méthode
     // la classe Piece ne sait pas comment bouger, mais les Pions, Tours etc savent
     public abstract boolean isValidMove(Position start, Position end, boolean isCapture, Plateau board);
-
-    // getters
-    public String getNom() { return nom; }
-    public boolean estNoir() { return estNoir;}
 
     @Override
     public String toString() {

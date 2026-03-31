@@ -80,13 +80,13 @@ public abstract class Plateau {
           throw new InvalidMoveException("Mouvement impossible, la case de départ est vide");
         }
 
-        if (pieceDepart.estNoir() != turnNoir) { // vérifie que la pièce que le joeur tente de bouger lui appartient bien (noir si c'est au tour des noirs et blanc si c'est au tour des blancs)
+        if (pieceDepart.estNoir != turnNoir) { // vérifie que la pièce que le joeur tente de bouger lui appartient bien (noir si c'est au tour des noirs et blanc si c'est au tour des blancs)
           throw new InvalidMoveException("Mouvement impossible, cette pièce appartient à l'aderversaire");
         }
 
         Piece pieceArrive = getPiece(end);
 
-        if (pieceArrive != null && pieceArrive.estNoir() == turnNoir){ // vérifie que si la case d'arrivé n'est pas vide, la pièce sur la case d'arrivé appartient à l'adversaire
+        if (pieceArrive != null && pieceArrive.estNoir == turnNoir){ // vérifie que si la case d'arrivé n'est pas vide, la pièce sur la case d'arrivé appartient à l'adversaire
           throw new InvalidMoveException("Mouvement impossible, la pièce sur la case d'arrivée vous appartient");
         }
 

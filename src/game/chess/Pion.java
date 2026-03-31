@@ -16,7 +16,7 @@ public class Pion extends Piece {
     public boolean isValidMove(Position start, Position end, boolean isCapture, Plateau board) {
 
         int dir;
-        if (this.estNoir()) { // définit la direction du poin, si noir il descend (-1) si blanc il monte (1)
+        if (this.estNoir) { // définit la direction du poin, si noir il descend (-1) si blanc il monte (1)
           dir = -1;
         }
         else {

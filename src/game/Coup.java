@@ -17,9 +17,9 @@ public class Coup {
 
     @Override
     public String toString() {
-        String res = pieceDeplacee.getNom() + " : " + depart.toString()+ " -> " + arrivee.toString();
+        String res = pieceDeplacee.nom + " : " + depart.toString()+ " -> " + arrivee.toString();
         if (pieceCapturee != null) {
-            res += " (Mange " + pieceCapturee.getNom() + ")";
+            res += " (Mange " + pieceCapturee.nom + ")";
         }
         return res;
     }
