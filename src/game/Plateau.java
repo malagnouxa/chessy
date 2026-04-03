@@ -28,6 +28,38 @@ public abstract class Plateau {
         return largeur;
     }
 
+    // Méthode qui a pour but de trouver la position du Roi blanc ou noir (pour l'échec qui suit)
+    public Position getPosRoi(boolean isNoir) {
+        for (int i = 0; i < largeur; i++) { // parcour tout l'échéquier
+          for (int y = 0; y < hauteur; y++) {
+            Piece piece = plateau[i][y];
+            if (piece != null) { // check que la case est occupé
+              if (piece instanceof Roi && piece.estNoir == isNoir) { // vérifie que c'est un Roi de la bonne couleur
+                return new Position(i, y);
+              }
+            }
+          }
+        }
+        return null; // au cas ou il trouve rien meme si c'est pas censé arrivé
+    }
+
+    // Méthode Pour l'échec
+    public boolean Echec(boolean coulNoir) {
+      Position posRoi = getPosRoi(coulNoir);
+      for (int i = 0; i < largeur; i++) { // parcour tout l'échéquier
+          for (int y = 0; y < hauteur; y++) {
+            Piece piece = plateau[i][y];
+            if (piece != null && piece.estNoir != coulNoir){ // si la case est occupé et que c'est une piece enemie
+              Position piecePos = new Position(i, y);
+              if (piece.isValidMove(piecePos, posRoi, true, this)) { // est ce que la pièce peux se déplacer jusqu'au Roi pour le manger ?
+                return true;
+              }
+            }
+          }
+        }
+      return false;
+    }
+
     // méthode abstraite pour le setup
     public abstract void conditionsInitiales();
 
@@ -94,7 +126,30 @@ public abstract class Plateau {
           throw new InvalidMoveException("Mouvement impossible, la pièce ne peut pas se déplacer de cette manière");
         }
 
-        deplace(start, end); // si tout au dessus est valider on déplace la pice
+        deplace(start, end); // si tout au dessus est valider on déplace la piece
+        histo.push(new Coup(start, end, pieceDepart, pieceArrive)); // on ajoute ce coup dans l'histo
+
+        // téléportation de la Tour en cas de Roque :
+        boolean roque = false; // sert pour savoir si un roque a été fait ou pas
+        if (pieceDepart instanceof Roi && Math.abs(end.x - start.x) == 2) { // si la pièce est un Roi et que son mouvement indique un Roque
+          int tourXdep = (end.x > start.x) ? 7 : 0; // on prend le x de départ de la tour en fonction de si c'est un grand ou petit roque
+          int tourXarr = (end.x > start.x) ? 5 : 3; // on prend le x d'arrivé de la tour en fonction de si c'est un grand ou petit roque
+
+          Position Tourpos = new Position(tourXdep, start.y); // on creer la pose de départ de la tour
+          Piece pieceTour = getPiece(Tourpos); // on récup la piece (la tour) pour pourvoir l'enregistrer dans l'historique
+
+          deplace(Tourpos, new Position(tourXarr, start.y)); // et on téléporte manuellement la tour à sa nouvelle position
+          histo.push(new Coup(Tourpos, new Position(tourXarr, start.y), pieceTour, null)); // on enregistre ce coup
+          roque = true;
+        }
+
+        if (Echec(turnNoir)) { // si le Roi du joeur est soit toujours en échec soit le devient après ce coup 
+          if (roque) { // si un roque à été fait, on doit annuler 2 fois car 2 coups (2 deplace) ont été fait
+            annulerDernierCoup();
+          }
+          annulerDernierCoup(); // on annule son coup
+          throw new InvalidMoveException("Mouvement impossible, votre Roi est en échec !");
+        }
 
         if (pieceDepart instanceof Pion) { //  si c'est un pion, on met firstmove à false pour qu'il ne puisse pas se déplacer de 2 cases à nouveau
           Pion pion = (Pion) pieceDepart;
@@ -110,9 +165,5 @@ public abstract class Plateau {
           Tour tour = (Tour) pieceDepart;
           tour.firstMove = false;
         }
-
-        histo.push(new Coup(start, end, pieceDepart, pieceArrive)); // on ajoute ce coup dans l'histo
-        
     }
-
 }
