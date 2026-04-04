@@ -28,6 +28,7 @@ public class TourTest {
   @Test
   public void testMouvInval() {
     Position postart = new Position("D4");
+
     boardTest.ajoute(whiteTour, postart);
     Position posend = new Position("E5"); // case en diag de la tour
 
@@ -37,6 +38,7 @@ public class TourTest {
   @Test
   public void testObstacle() {
     Position postart = new Position("D4");
+    
     boardTest.ajoute(whiteTour, postart);
     Position posend = new Position("D8");
 

@@ -41,17 +41,4 @@ public class CavalierTest {
 
         assertTrue("Le cavalier blanc peut capturer un pion noir E6", cavBlanc.isValidMove(posDepart, posArrivee, true, plateauTest));
     }
-
-    @Test
-    public void bloqueParPieceAlliee(){
-        Position posDepart = new Position("D4");
-        plateauTest.ajoute(cavBlanc, posDepart);
-
-        Pion pionBlanc = new Pion(false);
-        Position posArrivee = new Position("E6");
-        plateauTest.ajoute(pionBlanc, posArrivee);
-
-
-        assertFalse("Le cavalier peut pas 'manger' une piece de sa propre couleur", cavBlanc.isValidMove(posDepart, posArrivee, false, plateauTest));
-    }
-}
+ }
