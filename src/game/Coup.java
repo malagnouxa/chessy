@@ -14,13 +14,4 @@ public class Coup {
         this.pieceDeplacee = pieceDeplacee;
         this.pieceCapturee = pieceCapturee;
     }
-
-    @Override
-    public String toString() {
-        String res = pieceDeplacee.nom + " : " + depart.toString()+ " -> " + arrivee.toString();
-        if (pieceCapturee != null) {
-            res += " (Mange " + pieceCapturee.nom + ")";
-        }
-        return res;
-    }
 }
