@@ -1,5 +1,7 @@
 package game;
 import java.util.Stack; // pour la pile d'historique de coup
+import java.io.FileWriter;
+import java.io.PrintWriter; // tout ça pour la sauvegarde et la lecture de sauvegarde
 
 import game.chess.Pion;
 import game.chess.Tour;
@@ -106,8 +108,8 @@ public abstract class Plateau {
 
     public void joue(Position start, Position end, boolean turnNoir) throws InvalidMoveException{
 
-        Piece pieceDepart = getPiece(start); 
-       
+        Piece pieceDepart = getPiece(start);
+
         if (pieceDepart == null) { // vérifie que la case de départ n'est pas vide et que la position est dans le plateau
           throw new InvalidMoveException("Mouvement impossible, la case de départ est vide");
         }
@@ -143,7 +145,7 @@ public abstract class Plateau {
           roque = true;
         }
 
-        if (Echec(turnNoir)) { // si le Roi du joeur est soit toujours en échec soit le devient après ce coup 
+        if (Echec(turnNoir)) { // si le Roi du joeur est soit toujours en échec soit le devient après ce coup
           if (roque) { // si un roque à été fait, on doit annuler 2 fois car 2 coups (2 deplace) ont été fait
             annulerDernierCoup();
           }
@@ -165,5 +167,19 @@ public abstract class Plateau {
           Tour tour = (Tour) pieceDepart;
           tour.firstMove = false;
         }
+    }
+
+    // on sauve l'historique de coup dans un fichier txt
+    public void sauvegardePartie(String nomFichier){
+      try{
+        PrintWriter writer = new PrintWriter(new FileWriter(nomFichier));
+        for (Coup c:histo){
+          writer.println(c.depart.toString() + "," + c.arrivee.toString()); // format csv avec virgule entre les 2
+        }
+        writer.close();
+        System.out.println("Partie sauvergardée dans "+ nomFichier+ ".");
+      } catch (Exception e){
+        System.out.println(e.getMessage());
+      }
     }
 }

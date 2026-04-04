@@ -41,7 +41,7 @@ public class Tour extends Piece {
               }
           }
           catch (InvalidMoveException e){ // en cas d'erreur de math ou de calcul, s'assure que ça plante pas si jamais on sort du plateau
-            return false; 
+            return false;
           }
         }
 
